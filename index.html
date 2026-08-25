@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Laboratorio de Pines - micro:bit</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="barra-superior">
+
+  <div class="marca">
+    <span class="logo">micro:bit LAB</span>
+    <span class="subtitulo">Pines e interacción</span>
+  </div>
+
+  <div class="progreso">
+    <div id="barraProgreso"></div>
+  </div>
+
+</header>
+
+
+<main class="app">
+
+  <!-- ===================================================== -->
+  <!-- INICIO -->
+  <!-- ===================================================== -->
+
+  <section class="pantalla activa" id="inicio">
+
+    <div class="hero">
+
+      <div class="hero-texto">
+
+        <p class="etiqueta">
+          LABORATORIO INTERACTIVO
+        </p>
+
+        <h1>
+          ¿Cómo puede una micro:bit
+          <span>sentir que la tocamos?</span>
+        </h1>
+
+        <p class="intro">
+          Vas a explorar la placa, experimentar con sus pines,
+          registrar ideas en tu cuaderno y resolver desafíos.
+        </p>
+
+        <div class="mensaje-formativo">
+          No buscamos una nota.
+          Queremos descubrir qué entendés, qué necesitás revisar
+          y cómo podés mejorar tu respuesta.
+        </div>
+
+        <button
+          class="boton-principal"
+          onclick="irA('explorar', 12)"
+        >
+          Entrar al laboratorio →
+        </button>
+
+      </div>
+
+
+      <div class="microbit-mini">
+
+        <div class="placa">
+
+          <div class="leds">
+            <span>• • • • •</span>
+            <span>• ♥ • ♥ •</span>
+            <span>• • ♥ • •</span>
+            <span>• ♥ • ♥ •</span>
+            <span>• • • • •</span>
+          </div>
+
+          <div class="pines-mini">
+            <div>P0</div>
+            <div>P1</div>
+            <div>P2</div>
+            <div>3V</div>
+            <div>GND</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- ETAPA 1 - EXPLORACIÓN -->
+  <!-- ===================================================== -->
+
+  <section class="pantalla" id="explorar">
+
+    <p class="etiqueta">
+      ETAPA 1 · EXPLORACIÓN
+    </p>
+
+    <h2>
+      Conocé los cinco pines grandes
+    </h2>
+
+    <p class="instruccion">
+      Tocá cada pin de la placa.
+      La información aparecerá a la derecha.
+    </p>
+
+
+    <div class="zona-exploracion">
+
+      <div class="microbit-grande">
+
+        <div class="display">
+
+          <div class="matriz">
+            <span>· · · · ·</span>
+            <span>· · · · ·</span>
+            <span>· · ♥ · ·</span>
+            <span>· · · · ·</span>
+            <span>· · · · ·</span>
+          </div>
+
+        </div>
+
+        <div class="pines">
+
+          <button
+            class="pin"
+            onclick="mostrarPin('P0', this)"
+          >
+            P0
+          </button>
+
+          <button
+            class="pin"
+            onclick="mostrarPin('P1', this)"
+          >
+            P1
+          </button>
+
+          <button
+            class="pin"
+            onclick="mostrarPin('P2', this)"
+          >
+            P2
+          </button>
+
+          <button
+            class="pin energia"
+            onclick="mostrarPin('3V', this)"
+          >
+            3V
+          </button>
+
+          <button
+            class="pin tierra"
+            onclick="mostrarPin('GND', this)"
+          >
+            GND
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="tarjeta-info" id="infoPin">
+
+        <h3>Explorá la placa</h3>
+
+        <p>
+          Seleccioná uno de los cinco pines grandes.
+        </p>
+
+        <p class="detalle">
+          Cuando hayas explorado los cinco aparecerá
+          la primera misión de cuaderno.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="mision-cuaderno oculto"
+      id="misionPines"
+    >
+
+      <div class="mision-cabecera">
+        <span class="mision-icono">✏️</span>
+
+        <div>
+          <span class="mision-numero">MISIÓN DE CUADERNO 1</span>
+          <h3>Reconstruí la placa de memoria</h3>
+        </div>
+      </div>
+
+      <p>
+        Cerrá por un momento la atención sobre la pantalla.
+        En tu cuaderno hacé un dibujo sencillo de la parte inferior
+        de la micro:bit.
+      </p>
+
+      <p>
+        Intentá ubicar de memoria:
+        <strong>P0, P1, P2, 3V y GND.</strong>
+      </p>
+
+      <div class="consigna-clave">
+        No importa la calidad del dibujo.
+        Nos interesa ver cómo recordaste la ubicación de los pines.
+      </div>
+
+      <button
+        class="boton-cuaderno"
+        onclick="completarMisionPines()"
+      >
+        Ya hice mi dibujo
+      </button>
+
+
+      <div
+        class="comprobacion-cuaderno oculto"
+        id="comprobarPines"
+      >
+
+        <h4>Ahora compará</h4>
+
+        <p>
+          Mirá nuevamente la placa.
+          Compará tu dibujo con la posición real de los cinco pines.
+        </p>
+
+        <p>
+          Si encontrás alguna diferencia,
+          <strong>corregila en tu cuaderno</strong>.
+        </p>
+
+        <p class="pregunta-reflexiva">
+          ¿Cuál de los cinco pines te resultó más difícil de recordar?
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <button
+      class="boton-principal oculto"
+      id="continuarExplorar"
+      onclick="irA('prediccion', 26)"
+    >
+      Continuar →
+    </button>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- ETAPA 2 - PREDICCIÓN -->
+  <!-- ===================================================== -->
+
+  <section class="pantalla" id="prediccion">
+
+    <p class="etiqueta">
+      ETAPA 2 · ANTES DE EXPERIMENTAR
+    </p>
+
+    <h2>
+      Primero hacemos una predicción
+    </h2>
+
+    <p class="instruccion">
+      Todavía no vamos a probar nada.
+      Primero queremos registrar qué pensás que puede ocurrir.
+    </p>
+
+
+    <div class="mision-cuaderno">
+
+      <div class="mision-cabecera">
+        <span class="mision-icono">✏️</span>
+
+        <div>
+          <span class="mision-numero">MISIÓN DE CUADERNO 2</span>
+          <h3>Escribí tu hipótesis</h3>
+        </div>
+      </div>
+
+      <p>
+        En tu cuaderno respondé brevemente:
+      </p>
+
+      <ol>
+        <li>
+          ¿Qué pensás que ocurrirá si tocamos solamente
+          <strong>P0</strong>?
+        </li>
+
+        <li>
+          ¿Qué pensás que ocurrirá si tocamos
+          <strong>GND y P0</strong> al mismo tiempo?
+        </li>
+      </ol>
+
+      <div class="consigna-clave">
+        No busques la respuesta correcta.
+        Escribí lo que realmente pensás antes de experimentar.
+      </div>
+
+      <button
+        class="boton-cuaderno"
+        onclick="habilitarExperimento()"
+      >
+        Ya escribí mi predicción
+      </button>
+
+    </div>
+
+
+    <button
+      class="boton-principal oculto"
+      id="irExperimento"
+      onclick="irA('contacto', 40)"
+    >
+      Ahora vamos a comprobarla →
+    </button>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- ETAPA 3 - EXPERIENCIA -->
+  <!-- ===================================================== -->
+
+  <section class="pantalla" id="contacto">
+
+    <p class="etiqueta">
+      ETAPA 3 · EXPERIENCIA
+    </p>
+
+    <h2>
+      Convertimos nuestro cuerpo en parte del circuito
+    </h2>
+
+    <p class="instruccion">
+      Probá primero tocando uno de los pines P0, P1 o P2
+      <strong>sin activar GND</strong>.
+    </p>
+
+
+    <div class="experimento">
+
+      <div class="mano">
+        ✋
+      </div>
+
+      <div class="linea">
+        →
+      </div>
+
+      <button
+        class="contacto-btn"
+        id="gndVirtual"
+        onclick="activarGND()"
+      >
+        GND
+      </button>
+
+      <div class="linea">
+        → cuerpo →
+      </div>
+
+      <div class="grupo-tactil">
+
+        <button onclick="tocarPinVirtual('P0')">
+          P0
+        </button>
+
+        <button onclick="tocarPinVirtual('P1')">
+          P1
+        </button>
+
+        <button onclick="tocarPinVirtual('P2')">
+          P2
+        </button>
+
+      </div>
+
+      <div class="linea">
+        →
+      </div>
+
+      <div
+        class="display-salida"
+        id="salidaVirtual"
+      >
+        ?
+      </div>
+
+    </div>
+
+
+    <div
+      class="panel-explicacion"
+      id="mensajeContacto"
+    >
+      Probá primero P0, P1 o P2.
+    </div>
+
+
+    <div
+      class="mision-cuaderno oculto"
+      id="misionRevision"
+    >
+
+      <div class="mision-cabecera">
+        <span class="mision-icono">✏️</span>
+
+        <div>
+          <span class="mision-numero">MISIÓN DE CUADERNO 3</span>
+          <h3>Volvé a tu predicción</h3>
+        </div>
+      </div>
+
+      <p>
+        Compará lo que acabás de observar
+        con lo que escribiste antes del experimento.
+      </p>
+
+      <p>
+        Si tu predicción era distinta,
+        <strong>no la borres</strong>.
+      </p>
+
+      <p>
+        Agregá debajo:
+      </p>
+
+      <div class="frase-cuaderno">
+        “Después de experimentar, ahora pienso que…”
+      </div>
+
+      <p>
+        Completá esa frase con tus propias palabras.
+      </p>
+
+      <button
+        class="boton-cuaderno"
+        onclick="completarRevision()"
+      >
+        Ya revisé mi hipótesis
+      </button>
+
+    </div>
+
+
+    <button
+      class="boton-principal oculto"
+      id="continuarContacto"
+      onclick="irA('entradaSalida', 56)"
+    >
+      Entender qué ocurrió →
+    </button>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- ETAPA 4 - ENTRADA Y SALIDA -->
+  <!-- ===================================================== -->
+
+  <section class="pantalla" id="entradaSalida">
+
+    <p class="etiqueta">
+      ETAPA 4 · COMPRENSIÓN
+    </p>
+
+    <h2>
+      Entrada → programa → salida
+    </h2>
+
+
+    <div class="flujo">
+
+      <div class="bloque-flujo">
+
+        <span class="numero">1</span>
+
+        <h3>Entrada</h3>
+
+        <p>
+          La micro:bit recibe información.
+        </p>
+
+        <strong>
+          Contacto en un pin
+        </strong>
+
+      </div>
+
+
+      <div class="flecha">
+        →
+      </div>
+
+
+      <div class="bloque-flujo">
+
+        <span class="numero">2</span>
+
+        <h3>Programa</h3>
+
+        <p>
+          Decide qué debe hacer.
+        </p>
+
+        <strong>
+          “Si se toca P0…”
+        </strong>
+
+      </div>
+
+
+      <div class="flecha">
+        →
+      </div>
+
+
+      <div class="bloque-flujo">
+
+        <span class="numero">3</span>
+
+        <h3>Salida</h3>
+
+        <p>
+          La micro:bit produce una respuesta.
+        </p>
+
+        <strong>
+          Imagen en los LEDs
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <div class="mision-cuaderno">
+
+      <div class="mision-cabecera">
+        <span class="mision-icono">✏️</span>
+
+        <div>
+          <span class="mision-numero">MISIÓN DE CUADERNO 4</span>
+          <h3>Representá lo que ocurrió</h3>
+        </div>
+      </div>
+
+      <p>
+        Dibujá tres cuadros conectados con flechas:
+      </p>
+
+      <div class="modelo-vacio">
+        <div>ENTRADA</div>
+        <span>→</span>
+        <div>PROGRAMA</div>
+        <span>→</span>
+        <div>SALIDA</div>
+      </div>
+
+      <p>
+        Completalos usando como ejemplo
+        lo que ocurrió durante el experimento.
+      </p>
+
+      <div class="consigna-clave">
+        No copies las palabras de la pantalla.
+        Intentá explicarlo con tu propia forma de escribir.
+      </div>
+
+    </div>
+
+
+    <div class="pregunta">
+
+      <h3>
+        Desafío
+      </h3>
+
+      <p>
+        Cuando tocamos P0 y la micro:bit muestra un corazón,
+        ¿qué elemento funciona como
+        <strong>entrada</strong>?
+      </p>
+
+
+      <div class="respuestas">
+
+        <button onclick="respuestaEntrada('leds')">
+          La matriz de LEDs
+        </button>
+
+        <button onclick="respuestaEntrada('p0')">
+          El contacto con P0
+        </button>
+
+        <button onclick="respuestaEntrada('corazon')">
+          El corazón mostrado
+        </button>
+
+      </div>
+
+
+      <div
+        class="feedback"
+        id="feedbackEntrada"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- ETAPA 5 - DIGITAL Y ANALÓGICO -->
+  <!-- ===================================================== -->
+
+  <section class="pantalla" id="digital">
+
+    <p class="etiqueta">
+      ETAPA 5 · SEÑALES
+    </p>
+
+    <h2>
+      Digital y analógico no significan lo mismo
+    </h2>
+
+
+    <div class="comparacion">
+
+      <div class="tarjeta-comparacion">
+
+        <span class="tipo-senal">
+          DIGITAL
+        </span>
+
+        <h3>
+          Dos estados
+        </h3>
+
+        <p>
+          Una señal digital puede representar
+          dos estados claramente diferenciados.
+        </p>
+
+
+        <div class="interruptor">
+
+          <button
+            onclick="cambiarDigital()"
+          >
+            Cambiar estado
+          </button>
+
+          <div id="estadoDigital">
+            APAGADO · 0
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="tarjeta-comparacion">
+
+        <span class="tipo-senal">
+          ANALÓGICO
+        </span>
+
+        <h3>
+          Muchos valores
+        </h3>
+
+        <p>
+          Una lectura analógica puede representar
+          diferentes valores dentro de un rango.
+        </p>
+
+        <label for="sliderAnalogico">
+          Mové el control:
+        </label>
+
+        <input
+          type="range"
+          min="0"
+          max="1023"
+          value="300"
+          id="sliderAnalogico"
+          aria-label="Nivel de señal analógica"
+          oninput="cambiarAnalogico()"
+        >
+
+        <div id="valorAnalogico">
+          Valor: 300
+        </div>
+
+
+        <div class="barra-luz">
+          <div id="nivelLuz"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="mision-cuaderno">
+
+      <div class="mision-cabecera">
+        <span class="mision-icono">✏️</span>
+
+        <div>
+          <span class="mision-numero">MISIÓN DE CUADERNO 5</span>
+          <h3>Buscá ejemplos fuera de la micro:bit</h3>
+        </div>
+      </div>
+
+      <p>
+        Dibujá o escribí:
+      </p>
+
+      <ol>
+        <li>
+          Un objeto cotidiano que tenga solamente
+          <strong>dos estados</strong>.
+        </li>
+
+        <li>
+          Un objeto cotidiano que pueda tener
+          <strong>muchos niveles o valores</strong>.
+        </li>
+      </ol>
+
+      <div class="consigna-clave">
+        Pensá en interruptores, luces, volumen,
+        temperatura, velocidad u otros ejemplos.
+      </div>
+
+    </div>
+
+
+    <div class="pregunta">
+
+      <h3>
+        Desafío
+      </h3>
+
+      <p>
+        Queremos representar un nivel de luz
+        desde “muy oscuro” hasta “muy brillante”.
+      </p>
+
+      <p>
+        ¿Qué tipo de señal resulta más adecuada?
+      </p>
+
+
+      <div class="respuestas">
+
+        <button onclick="respuestaDigital('digital')">
+          Digital
+        </button>
+
+        <button onclick="respuestaDigital('analogica')">
+          Analógica
+        </button>
+
+        <button onclick="respuestaDigital('gnd')">
+          GND
+        </button>
+
+      </div>
+
+
+      <div
+        class="feedback"
+        id="feedbackDigital"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- ETAPA 6 - DESAFÍO FINAL -->
+  <!-- ===================================================== -->
+
+  <section class="pantalla" id="desafioFinal">
+
+    <p class="etiqueta">
+      ETAPA 6 · APLICACIÓN
+    </p>
+
+    <h2>
+      Ahora diseñás vos
+    </h2>
+
+
+    <div class="situacion">
+
+      <p>
+        Queremos que cuando una persona toque
+        <strong>P1</strong>,
+        la micro:bit muestre una cara feliz.
+      </p>
+
+    </div>
+
+
+    <div class="pregunta">
+
+      <h3>
+        ¿Qué debería funcionar como entrada?
+      </h3>
+
+
+      <div class="respuestas">
+
+        <button onclick="respuestaFinal1('cara')">
+          La cara feliz
+        </button>
+
+        <button onclick="respuestaFinal1('p1')">
+          El contacto con P1
+        </button>
+
+        <button onclick="respuestaFinal1('3v')">
+          El pin 3V
+        </button>
+
+      </div>
+
+
+      <div
+        class="feedback"
+        id="feedbackFinal1"
+      ></div>
+
+    </div>
+
+
+    <div
+      class="pregunta oculto"
+      id="preguntaFinal2"
+    >
+
+      <h3>
+        ¿Cuál sería la salida?
+      </h3>
+
+
+      <div class="respuestas">
+
+        <button onclick="respuestaFinal2('p1')">
+          P1
+        </button>
+
+        <button onclick="respuestaFinal2('gnd')">
+          GND
+        </button>
+
+        <button onclick="respuestaFinal2('cara')">
+          La cara feliz en la matriz LED
+        </button>
+
+      </div>
+
+
+      <div
+        class="feedback"
+        id="feedbackFinal2"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- CIERRE -->
+  <!-- ===================================================== -->
+
+  <section class="pantalla" id="final">
+
+    <p class="etiqueta">
+      CIERRE · PRODUCCIÓN PERSONAL
+    </p>
+
+    <h2>
+      Terminamos diseñando una idea propia
+    </h2>
+
+
+    <div class="mision-cuaderno final-cuaderno">
+
+      <div class="mision-cabecera">
+        <span class="mision-icono">✏️</span>
+
+        <div>
+          <span class="mision-numero">DESAFÍO FINAL DE CUADERNO</span>
+          <h3>Inventá una función para un pin</h3>
+        </div>
+      </div>
+
+      <p>
+        Elegí <strong>P0, P1 o P2</strong>.
+      </p>
+
+      <p>
+        Diseñá una idea sencilla indicando:
+      </p>
+
+      <ol>
+        <li>
+          ¿Qué debería detectar?
+        </li>
+
+        <li>
+          ¿Cuál sería la entrada?
+        </li>
+
+        <li>
+          ¿Qué debería hacer el programa?
+        </li>
+
+        <li>
+          ¿Cuál sería la salida?
+        </li>
+      </ol>
+
+      <p>
+        Podés explicarlo con palabras,
+        flechas, dibujos o una combinación de los tres.
+      </p>
+
+    </div>
+
+
+    <div class="resultado-final">
+
+      <h3>
+        Durante este recorrido trabajaste con:
+      </h3>
+
+      <ul>
+        <li>P0, P1, P2, 3V y GND.</li>
+        <li>Pines táctiles.</li>
+        <li>Entrada y salida.</li>
+        <li>Señales digitales y analógicas.</li>
+        <li>Predicción, experimentación y revisión.</li>
+      </ul>
+
+    </div>
+
+
+    <button
+      class="boton-principal"
+      onclick="reiniciarLaboratorio()"
+    >
+      Volver a empezar
+    </button>
+
+  </section>
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
